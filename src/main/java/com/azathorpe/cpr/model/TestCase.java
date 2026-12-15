@@ -4,6 +4,8 @@ public class TestCase {
     String input;
     String output;
 
+    private transient boolean deleted = false;
+
     public TestCase() {
         this.input = "";
         this.output = "";
@@ -28,6 +30,17 @@ public class TestCase {
 
     public void setOutput(String output) {
         this.output = output;
+    }
+
+    /**
+     * 将这个测试样例挂起  等待删除
+     */
+    public void pendingDel(){
+        this.waitingDel = true;
+    }
+
+    public boolean isWaitingDel() {
+        return waitingDel;
     }
 
     @Override
