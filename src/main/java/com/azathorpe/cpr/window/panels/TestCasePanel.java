@@ -161,4 +161,13 @@ public class TestCasePanel extends JPanel {
             }).start();
         });
     }
+
+    public void saveTestCase() {
+        // 在运行之前, 先把样例保存到json
+        QuestionPane question = questionPaneSupplier.get();
+        question.getQuestion().getTests()[index].setInput(inputArea.getText());
+        question.getQuestion().getTests()[index].setOutput(outputArea.getText());
+        // 写入
+        PersistentStorage.createTestDataFile(question.getQuestion());
+    }
 }
