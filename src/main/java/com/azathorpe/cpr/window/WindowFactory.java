@@ -6,6 +6,7 @@ import com.azathorpe.cpr.utils.FilesUtils;
 import com.azathorpe.cpr.utils.JdkPathUtil;
 import com.azathorpe.cpr.utils.PersistentStorage;
 import com.azathorpe.cpr.window.panels.QuestionPane;
+import com.azathorpe.cpr.window.panels.TestCasePanel;
 import com.intellij.openapi.application.ApplicationManager;
 import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.openapi.project.DumbAware;
@@ -30,7 +31,7 @@ import java.awt.*;
  */
 public class WindowFactory implements ToolWindowFactory, DumbAware {
     private static final JPanel mainPanel = new JPanel(new BorderLayout());
-    private static final JBTabbedPane questionPanel = new JBTabbedPane();
+    private static final QuestionPane questionPanel = new QuestionPane();
     private static final JPanel titlePanel = new JPanel();
 
     private static ToolWindow toolWindow;
@@ -122,6 +123,7 @@ public class WindowFactory implements ToolWindowFactory, DumbAware {
         try {
             questionPanel.removeAll();
             if (currentQuestionData != null) {
+                questionPanel.setQuestion(currentQuestionData);
                 LOGGER.info("Current question: " + currentQuestionData.getGroup() + " - " + currentQuestionData.getName());
 
                 for (TestCase test : currentQuestionData.getTests()) {
@@ -129,7 +131,7 @@ public class WindowFactory implements ToolWindowFactory, DumbAware {
                     LOGGER.info("new output :" + test.getOutput());
 
                     int index = questionPanel.getTabCount();
-                    QuestionPane pane = QuestionPane.createPane(test);
+                    TestCasePanel pane = TestCasePanel.createPane(test, index, () -> questionPanel);
                     JBScrollPane scrollPane = new JBScrollPane(pane);
                     questionPanel.addTab("Test " + (index + 1), scrollPane);
                 }
