@@ -114,12 +114,7 @@ public class TestCasePanel extends JPanel {
             myAnswerLabel.setVisible(false);
             outputScrollPane.setVisible(false);
 
-            // 在运行之前, 先把样例保存到json
-            QuestionPane question = questionPaneSupplier.get();
-            question.getQuestion().getTests()[index].setInput(inputArea.getText());
-            question.getQuestion().getTests()[index].setOutput(outputArea.getText());
-            // 写入
-            PersistentStorage.createTestDataFile(question.getQuestion());
+            saveTestCase();
 
             new Thread(() -> {
                 Message result = Infos.compiler.start(

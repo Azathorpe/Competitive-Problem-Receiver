@@ -121,6 +121,19 @@ public class WindowFactory implements ToolWindowFactory, DumbAware {
     public static void updateQuestionPanel(Question currentQuestionData, String currentFilePath) {
         updating = true;
         try {
+            // 销毁所有question之前 先保存一份(即切换问题之前)
+            // 在运行之前, 先把样例保存到json
+            for (int i = 0; i < questionPanel.getTabCount(); i++) {
+                if (questionPanel.getComponentAt(i) instanceof JBScrollPane) {
+                    // 获取JbScrollPane的内容物, 因为是这样设计的
+                    TestCasePanel testCasePanel = (TestCasePanel)
+                            ((JBScrollPane) questionPanel.getComponentAt(i))
+                                    .getViewport().getView();
+                    // 在运行之前, 先把样例保存到json
+                    testCasePanel.saveTestCase();
+                }
+            }
+            // 切换
             questionPanel.removeAll();
             if (currentQuestionData != null) {
                 questionPanel.setQuestion(currentQuestionData);
@@ -168,6 +181,8 @@ public class WindowFactory implements ToolWindowFactory, DumbAware {
 
                 LOGGER.info("No question data found for file: " + currentFilePath);
             }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         } finally {
             updating = false;
         }
