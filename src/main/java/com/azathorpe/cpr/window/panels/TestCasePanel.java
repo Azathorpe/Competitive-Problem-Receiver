@@ -24,6 +24,9 @@ public class TestCasePanel extends JPanel {
     private final JButton delete = new JButton("Delete");
     private final int index;
 
+    private boolean del = false;
+
+    // FIXME? : 这里其实可以直接用QuestionPane? 用Supplier其实是多此一举
     private final Supplier<QuestionPane> questionPaneSupplier;
 
     public TestCasePanel(int index, Supplier<QuestionPane> questionPaneSupplier) {
@@ -114,7 +117,7 @@ public class TestCasePanel extends JPanel {
             myAnswerLabel.setVisible(false);
             outputScrollPane.setVisible(false);
 
-            saveTestCase();
+            pendingUpdateTest();
 
             new Thread(() -> {
                 Message result = Infos.compiler.start(
@@ -155,14 +158,17 @@ public class TestCasePanel extends JPanel {
                 });
             }).start();
         });
+
+        delete.addActionListener((e) -> {
+            del = true;
+            questionPaneSupplier.get().getQuestion().getTests()[index].pendingDel();
+            questionPaneSupplier.get().setEnabledAt(index, false);
+        });
     }
 
-    public void saveTestCase() {
-        // 在运行之前, 先把样例保存到json
+    public void pendingUpdateTest() {
         QuestionPane question = questionPaneSupplier.get();
         question.getQuestion().getTests()[index].setInput(inputArea.getText());
         question.getQuestion().getTests()[index].setOutput(outputArea.getText());
-        // 写入
-        PersistentStorage.createTestDataFile(question.getQuestion());
     }
 }

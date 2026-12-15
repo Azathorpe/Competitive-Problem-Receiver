@@ -4,7 +4,7 @@ public class TestCase {
     String input;
     String output;
 
-    private transient boolean deleted = false;
+    private transient boolean waitingDel = false;
 
     public TestCase() {
         this.input = "";

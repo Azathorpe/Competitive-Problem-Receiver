@@ -130,9 +130,10 @@ public class WindowFactory implements ToolWindowFactory, DumbAware {
                             ((JBScrollPane) questionPanel.getComponentAt(i))
                                     .getViewport().getView();
                     // 在运行之前, 先把样例保存到json
-                    testCasePanel.saveTestCase();
+                    testCasePanel.pendingUpdateTest();
                 }
             }
+            questionPanel.saveTestCase(true);
             // 切换
             questionPanel.removeAll();
             if (currentQuestionData != null) {
