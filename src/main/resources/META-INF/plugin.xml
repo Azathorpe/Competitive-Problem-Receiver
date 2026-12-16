@@ -97,6 +97,8 @@
                     icon="com.azathorpe.cpr.icons.CPRIcons.CCI_ICON"/>
 
         <postStartupActivity implementation="com.azathorpe.cpr.listener.StartUp"/>
+
+        <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
     </extensions>
 
     <idea-version since-build="231.0"/>
