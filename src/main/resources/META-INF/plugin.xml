@@ -15,19 +15,32 @@
     <description><![CDATA[
         A powerful IDEA plugin that acts as a bridge for competitive programmers. It listens for incoming problem data sent by the popular Competitive Companion browser extension and automatically parses it. Seamlessly fetch, view, and manage your programming contest problems directly within your IDE without leaving your workflow.
         <br/>
-        一个强大的 IDEA 插件，作为算法竞赛选手的桥梁。它监听由流行的 Competitive Companion 浏览器扩展发送的题目数据并自动解析。无需离开工作流，即可在 IDE 中无缝获取、查看和管理你的编程竞赛题目
-        <br/>
         Thanks for ur using! If you find any bugs or have any suggestions, please feel free to open an issue on the GitHub repository:
+        <p><b>⚠️ Note:</b> This plugin identifies languages by file extensions. Please configure your default language in <i>Settings → Tools → Competitive Problem Receiver</i>.</p>
+
+        <br/>
+        一个强大的 IDEA 插件，作为算法竞赛选手的桥梁。它监听由流行的 Competitive Companion 浏览器扩展发送的题目数据并自动解析。无需离开工作流，即可在 IDE 中无缝获取、查看和管理你的编程竞赛题目
         <br/>
         感谢使用！如果您发现任何错误或有任何建议，请随时在 GitHub 仓库上打开一个 issue：
             https://github.com/Azathorpe/Competitive-Problem-Receiver
-
-        <p><b>⚠️ Note:</b> This plugin identifies languages by file extensions. Please configure your default language in <i>Settings → Tools → Competitive Problem Receiver</i>.</p>
         <b>⚠️ 注意：</b> 本插件通过文件后缀来识别语言。请在 <i>设置 -> 工具 -> Competitive Problem Receiver</i> 中设置您的默认语言。初始默认语言为 Java。
         ]]>
     </description>
 
     <change-notes><![CDATA[
+        <h3>v1.2.2 更新 / What's Changed:</h3>
+        <b>中文版:</b>
+        <ul>
+            <li>增加了本地化</li>
+            <li>修复了保存之后会出现的bug</li>
+        </ul>
+
+        <b>英文版:</b>
+        <ul>
+        <li>Added localization</li>
+        <li>Fixed a bug that occurred after saving</li>
+        </ul>
+
         <h3>v1.2.1 修复Kotlin运行bug</h3>
 
         <h3>v1.2 更新 / What's Changed</h3>
