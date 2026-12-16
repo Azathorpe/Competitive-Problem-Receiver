@@ -1,6 +1,7 @@
 package com.azathorpe.cpr.actions.editor;
 
 import com.azathorpe.cpr.service.SocketService;
+import com.azathorpe.cpr.utils.Bundle;
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import org.jetbrains.annotations.NotNull;
@@ -16,12 +17,12 @@ public class SwitchListenPortAction extends AnAction {
     public void actionPerformed(@NotNull AnActionEvent anActionEvent) {
         if(SocketService.isRunning()) {
             SocketService.stopServer();
-            Messages.showInfoMessage("Stopped the Service", "Listen Port Func Is Stopped..");
+            Messages.showInfoMessage(Bundle.message("switchListenPort.stopService"), Bundle.message("switchListenPort.stopService.title"));
             System.out.println("Stopped the Service");
         }
         else {
             SocketService.startServer();
-            Messages.showInfoMessage("Start the Service", "Listen Port Func Is Started..");
+            Messages.showInfoMessage(Bundle.message("switchListenPort.startService"), Bundle.message( "switchListenPort.startService.title"));
             System.out.println("Start the Service");
         }
     }

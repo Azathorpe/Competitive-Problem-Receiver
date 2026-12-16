@@ -2,6 +2,7 @@ package com.azathorpe.cpr.window.panels;
 
 import com.azathorpe.cpr.model.TestCase;
 import com.azathorpe.cpr.runner.compiler.Compiler;
+import com.azathorpe.cpr.utils.Bundle;
 import com.azathorpe.cpr.utils.Infos;
 import com.azathorpe.cpr.utils.PersistentStorage;
 import com.intellij.ui.JBColor;
@@ -13,15 +14,15 @@ import java.awt.*;
 import java.util.function.Supplier;
 
 public class TestCasePanel extends JPanel {
-    private final JLabel inputLabel = new JLabel("Input:");
-    private final JLabel outputLabel = new JLabel("Answer:");
-    private final JLabel myAnswerLabel = new JLabel("My Answer:");
+    private final JLabel inputLabel = new JLabel(Bundle.message("testCasePanel.input"));
+    private final JLabel outputLabel = new JLabel(Bundle.message("testCasePanel.output"));
+    private final JLabel myAnswerLabel = new JLabel(Bundle.message("testCasePanel.myAnswer"));
     private final JLabel statusLabel = new JLabel();
     private final JTextArea inputArea = new JTextArea();
     private final JTextArea outputArea = new JTextArea();
     private final JTextArea myOutputArea = new JTextArea();
-    private final JButton run = new JButton("Run");
-    private final JButton delete = new JButton("Delete");
+    private final JButton run = new JButton(Bundle.message("testCasePanel.run"));
+    private final JButton delete = new JButton(Bundle.message("testCasePanel.delete"));
     private final int index;
 
     private boolean del = false;
@@ -112,7 +113,7 @@ public class TestCasePanel extends JPanel {
         // Wire Run button
         run.addActionListener((e) -> {
             run.setEnabled(false);
-            run.setText("Running...");
+            run.setText(Bundle.message("testCasePanel.running"));
             statusLabel.setVisible(false);
             myAnswerLabel.setVisible(false);
             outputScrollPane.setVisible(false);
@@ -152,7 +153,7 @@ public class TestCasePanel extends JPanel {
                     statusLabel.setVisible(true);
                     myAnswerLabel.setVisible(true);
                     outputScrollPane.setVisible(true);
-                    run.setText("Run");
+                    run.setText(Bundle.message("testCasePanel.run"));
                     run.setEnabled(true);
                     TestCasePanel.this.revalidate();
                 });
