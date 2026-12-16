@@ -1,5 +1,6 @@
 package com.azathorpe.cpr.settings;
 
+import com.azathorpe.cpr.utils.Bundle;
 import com.azathorpe.cpr.utils.Infos;
 import com.intellij.openapi.options.Configurable;
 import com.intellij.openapi.ui.ComboBox;
@@ -30,8 +31,8 @@ public class CCISettingsConfigurable implements Configurable {
         JPanel panel = new JPanel(new GridLayout(2, 1));
 
         JPanel autoListenPanel = new JPanel(new BorderLayout());
-        JLabel label = new JLabel("Auto Listen Port:");
-        ComboBox<String> comboBox = new ComboBox<>(new String[]{"Enable", "Disable"});
+        JLabel label = new JLabel(Bundle.message("cciSettings.autoListenLabel"));
+        ComboBox<String> comboBox = new ComboBox<>(new String[]{Bundle.message("cciSettings.enable"), Bundle.message("cciSettings.disable")});
         comboBox.setSelectedIndex(Infos.settings.getAutoFetchProblems().equals("true") ? 0 : 1);
         comboBox.addActionListener(e -> {
             boolean autoListenPort = comboBox.getSelectedIndex() == 0;
@@ -43,7 +44,7 @@ public class CCISettingsConfigurable implements Configurable {
         panel.add(autoListenPanel);
 
         //再添加一个下拉框，用户可以选择默认的编程语言
-        JLabel labelLanguage = new JLabel("Default Language:");
+        JLabel labelLanguage = new JLabel(Bundle.message("cciSettings.defaultLang"));
         ComboBox<String> comboBoxLanguage = new ComboBox<>(new String[]{
                 Infos.JAVA,
                 Infos.PYTHON,

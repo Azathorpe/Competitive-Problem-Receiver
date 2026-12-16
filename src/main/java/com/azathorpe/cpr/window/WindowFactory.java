@@ -2,6 +2,7 @@ package com.azathorpe.cpr.window;
 
 import com.azathorpe.cpr.model.Question;
 import com.azathorpe.cpr.model.TestCase;
+import com.azathorpe.cpr.utils.Bundle;
 import com.azathorpe.cpr.utils.FilesUtils;
 import com.azathorpe.cpr.utils.JdkPathUtil;
 import com.azathorpe.cpr.utils.PersistentStorage;
@@ -158,8 +159,8 @@ public class WindowFactory implements ToolWindowFactory, DumbAware {
                 }
             } else {
                 JPanel placeholderPanel = new JPanel(new BorderLayout());
-                JLabel placeholder = new JLabel("Please Choose Problem First>>", SwingConstants.CENTER);
-                JButton createTestCaseButton = new JButton("or Create New Test Case");
+                JLabel placeholder = new JLabel(Bundle.message("placeholder.choose"), SwingConstants.CENTER);
+                JButton createTestCaseButton = new JButton(Bundle.message("placeholder.create"));
 
                 createTestCaseButton.addActionListener(e -> {
                     // Handle create test case action
@@ -178,7 +179,7 @@ public class WindowFactory implements ToolWindowFactory, DumbAware {
 
                 placeholderPanel.add(placeholder, BorderLayout.CENTER);
                 placeholderPanel.add(createTestCaseButton, BorderLayout.SOUTH);
-                questionPanel.addTab("Info", placeholderPanel);
+                questionPanel.addTab(Bundle.message("questionpanel.tab"), placeholderPanel);
 
                 LOGGER.info("No question data found for file: " + currentFilePath);
             }

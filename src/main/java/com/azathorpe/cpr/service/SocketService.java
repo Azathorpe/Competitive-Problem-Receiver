@@ -2,6 +2,7 @@ package com.azathorpe.cpr.service;
 
 import com.alibaba.fastjson2.JSON;
 import com.azathorpe.cpr.model.Question;
+import com.azathorpe.cpr.utils.Bundle;
 import com.azathorpe.cpr.utils.Debugger;
 import com.azathorpe.cpr.utils.PersistentStorage;
 import com.azathorpe.cpr.window.WindowFactory;
@@ -45,8 +46,8 @@ public class SocketService {
         VirtualFile vif = LocalFileSystem.getInstance().findFileByPath(problemFile);
 
         ApplicationManager.getApplication().invokeLater(() -> {
-            boolean ok = MessageDialogBuilder.yesNo("New Problem Received",
-                            "A new problem has been received from Competitive Companion. Do you want to open it?")
+            boolean ok = MessageDialogBuilder.yesNo(Bundle.message("socketService.newProblemReceive.title"),
+                            Bundle.message("socketService.newProblemReceive.message"))
                     .ask(WindowFactory.getProject());
 
             if (ok && vif != null)
